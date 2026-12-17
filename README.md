@@ -16,14 +16,6 @@
 
 설치나 빌드 과정이 없습니다. `index.html`을 브라우저로 열면 됩니다.
 
-## GitHub Pages로 공개하기
-
-1. 이 폴더 안의 파일을 저장소의 `main` 브랜치에 올립니다.
-2. 저장소의 **Settings > Pages**로 이동합니다.
-3. **Source**는 `Deploy from a branch`, **Branch**는 `main`과 `/ (root)`로 정하고 저장합니다.
-
-잠시 뒤 `https://사용자이름.github.io/저장소이름/`에서 열립니다.
-
 ## 파일 구성
 
 | 경로 | 내용 |

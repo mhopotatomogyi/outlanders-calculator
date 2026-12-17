@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>아웃랜더스 육성 재료 계산기</title>
+    <meta
+      name="description"
+      content="몬스터헌터 아웃랜더스 모험가와 동반자의 레벨업, 한계 돌파, 각인에 필요한 재료와 제니를 계산하는 도구"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"
+    />
+    <link rel="stylesheet" href="css/style.css?v=a89da4f9" />
+  </head>
+  <body data-v="plan">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="up" viewBox="0 0 24 24">
+          <path d="m12 2 7.500 8H15v9H9v-9H4.500Z" fill="currentColor" />
+          <path
+            d="M4 14c0 4 1.500 6 4 7m12-7c0 4-1.500 6-4 7"
+            stroke="currentColor"
+            stroke-width="1.700"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="e-skill" viewBox="0 0 24 24">
+          <path
+            d="M3 3l3 .5L17 15l-2 2L3.500 6Zm18 0-3 .5-4.500 4.700 2 2L20.500 6ZM10.500 11.500 7 15l2 2 3.500-3.500ZM5 14l5 5-1.500 1.500-1.700-1.700L4 21.500 2.500 20l2.700-2.800L3.500 15.500Zm14 0-5 5 1.500 1.500 1.700-1.700 2.800 2.700 1.500-1.500-2.700-2.800 1.700-1.700Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="e-ult" viewBox="0 0 24 24">
+          <path
+            d="m12 1 2.500 7 6-3.500L17 10.500l6 2.500-6.500 1.500 3 6.500-6-3.500L12 23l-1.500-5.500-6 3.500 3-6.500L1 13l6-2.500L3.500 4.500l6 3.500Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="e-elem" viewBox="0 0 24 24">
+          <path
+            d="M12.500 1c1 5 7 7 7 13.500a7.500 7.500 0 0 1-15 0c0-3 1.500-5 3-6.500 0 2 .8 3 2 3.500C9 7 10 4 12.500 1Zm0 12c-2 2-3.300 3-3.300 5a3 3 0 0 0 6 0c0-2-1.700-3-2.700-5Z"
+            fill="currentColor"
+            fill-rule="evenodd"
+          />
+        </symbol>
+        <symbol id="e-core" viewBox="0 0 24 24">
+          <path
+            d="m12 1 9.500 5.500v11L12 23l-9.500-5.500v-11Zm0 3L5 8v8l7 4 7-4V8Z"
+            fill="currentColor"
+            fill-rule="evenodd"
+          />
+          <path d="m12 7 4 5-4 5-4-5Z" fill="currentColor" />
+        </symbol>
+        <symbol id="e-stat" viewBox="0 0 24 24">
+          <path d="M3 14h4.500v8H3Zm6.800-5h4.500v13H9.800Zm6.700-7H21v20h-4.500Z" fill="currentColor" />
+        </symbol>
+
+        <symbol id="n-plan" viewBox="0 0 24 24">
+          <path
+            d="M5 21V4m0 1h12l-3 4 3 4H5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.800"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="n-mats" viewBox="0 0 24 24">
+          <path
+            d="M4 9h16l-1.500 11h-13ZM8 9a4 4 0 0 1 8 0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.800"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="n-en" viewBox="0 0 24 24">
+          <path
+            d="M13.500 1.500 4 13.500h6.500L9 22.500 20 9.500h-7Z"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="1.200"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="k-c" viewBox="0 0 24 24">
+          <path
+            d="M19 3l2 2-9.500 10.500-3-3ZM7.500 11.500l5 5M9 15l-5 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.800"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="k-d" viewBox="0 0 24 24">
+          <path
+            d="M12 12c3 0 5.500 2.800 5.500 5.300 0 3.500-3.500 2.200-5.500 2.200s-5.500 1.300-5.500-2.200C6.500 14.800 9 12 12 12Z"
+            fill="currentColor"
+          />
+          <ellipse cx="5" cy="11" rx="1.900" ry="2.500" fill="currentColor" />
+          <ellipse cx="9.300" cy="6.800" rx="2" ry="2.700" fill="currentColor" />
+          <ellipse cx="14.700" cy="6.800" rx="2" ry="2.700" fill="currentColor" />
+          <ellipse cx="19" cy="11" rx="1.900" ry="2.500" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="app">
+      <aside id="side">
+        <div class="logo">
+          <div>육성 재료 계산기<small>몬스터헌터 아웃랜더스</small></div>
+        </div>
+        <h3>육성 목록</h3>
+        <div id="list"></div>
+        <p class="hint" id="tip" hidden>꾹 누른 채 끌면 순서가 바뀝니다.</p>
+        <div class="adds"><button class="line" id="open">캐릭터 선택</button></div>
+        <nav id="nav" aria-label="화면">
+          <a href="#plan"
+            ><svg><use href="#n-plan" /></svg>육성 계획</a
+          ><a href="#mats"
+            ><svg><use href="#n-mats" /></svg>재료</a
+          >
+        </nav>
+        <p class="hint save">입력한 내용은 이 브라우저에만 저장됩니다.</p>
+      </aside>
+      <main>
+        <section id="hero" class="card" aria-label="전체 요약">
+          <div class="kp">
+            <h1><span class="zc"></span>부족한 제니</h1>
+            <div class="big" id="zs"></div>
+            <div class="bar"><i id="zb"></i></div>
+            <p>전체 필요 <b id="zn"></b><span id="zg"></span></p>
+          </div>
+          <div class="kp">
+            <h2><img class="ei" data-ei="en" alt="" />필요한 에너지</h2>
+            <div class="big" id="he"></div>
+            <div class="bar" style="--c: #8fdc6a"><i id="kb"></i></div>
+            <p id="kinds"></p>
+          </div>
+          <div class="kp" id="kd">
+            <h2>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M4 6h16v14H4ZM4 10h16M8 3v4m8-4v4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.900"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >예상 기간
+            </h2>
+            <div class="big" id="dd"></div>
+            <p id="dw"></p>
+          </div>
+        </section>
+
+        <section id="plan" class="card" aria-label="선택한 캐릭터의 육성 계획"></section>
+
+        <section id="need" class="card" aria-labelledby="h-need">
+          <div class="hd">
+            <h2 id="h-need">재료 현황</h2>
+            <button class="txt" id="clr">보유량 비우기</button
+            ><button id="copy" class="gold">결과 복사</button>
+          </div>
+
+          <button class="line" id="shot">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.800"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="13" r="3.300" fill="none" stroke="currentColor" stroke-width="1.800" /></svg
+            >게임 사진으로 보유량 입력
+          </button>
+          <div id="en">
+            <div class="et">
+              <svg aria-hidden="true"><use href="#n-en" /></svg>
+              <h3>의뢰별 필요 에너지</h3>
+              <span id="er"></span>
+            </div>
+            <button class="fold" data-fold="run" aria-controls="f-run" aria-expanded="false">
+              <span>세부 내용 표시</span
+              ><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="m3 6 5 5 5-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div id="f-run" hidden>
+              <div id="el"></div>
+              <p class="hint">
+                의뢰 사냥 난이도 V, 1회 20 에너지 기준입니다. 하위 재료는 합성해서 채우는 것으로 계산하며,
+                각인 재료는 포함하지 않습니다.
+              </p>
+            </div>
+            <div class="dy">
+              <h3>하루에 쓰는 에너지 <b id="dt"></b></h3>
+              <button class="fold" data-fold="day" aria-controls="f-day" aria-expanded="false">
+                <span>세부 내용 표시</span
+                ><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="m3 6 5 5 5-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <div id="f-day" hidden>
+                <div class="do">
+                  <img class="ei" data-ei="en" alt="" />
+                  <div>자연 회복<small>하루 120</small></div>
+                </div>
+                <label class="do opt"
+                  ><img class="ei" data-ei="bo" alt="" />
+                  <div>에너지병 매일 사용<small>하루 1개, 40 에너지</small></div>
+                  <input type="checkbox" id="d-b" role="switch"
+                /></label>
+                <div class="do">
+                  <img class="ei" data-ei="ru" alt="" />
+                  <div>루타 코인 하루 보충<small id="dc"></small></div>
+                </div>
+                <div class="sg" id="d-r" role="group" aria-label="루타 코인 하루 보충 횟수">
+                  <button data-r="0">0회<small>0</small></button
+                  ><button data-r="1">1회<small>50</small></button
+                  ><button data-r="2">2회<small>150</small></button
+                  ><button data-r="3">3회<small>350</small></button
+                  ><button data-r="4">4회<small>550</small></button
+                  ><button data-r="5">5회<small>1,050</small></button>
+                </div>
+                <p class="hint" style="margin: -4px 0 12px">버튼 아래 숫자는 하루에 드는 루타 코인입니다.</p>
+                <div class="dn">
+                  <label>지금 있는 에너지<input id="d-e" inputmode="numeric" placeholder="0" /></label
+                  ><label>갖고 있는 에너지병<input id="d-n" inputmode="numeric" placeholder="0" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="zi">
+            <h3><span class="zc"></span>제니 수급 컨텐츠 <b id="iv"></b></h3>
+            <button class="fold" data-fold="inc" aria-controls="f-inc" aria-expanded="false">
+              <span>세부 내용 표시</span
+              ><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="m3 6 5 5 5-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div id="f-inc" hidden>
+              <div class="ib">
+                <button class="txt" data-ia="1">전체 선택</button
+                ><button class="txt" data-ia="0">모두 해제</button>
+              </div>
+              <div id="il"></div>
+              <p class="hint">주간은 7일, 월간은 30일로 나눈 하루 평균으로 계산합니다.</p>
+            </div>
+          </div>
+          <label class="zin"
+            ><span class="zc"></span>보유 제니<input id="o-zeni" inputmode="numeric" placeholder="0"
+          /></label>
+          <label class="opt"
+            >남는 재료를 합성·교환해서 계산<input type="checkbox" id="syn" role="switch"
+          /></label>
+          <div id="mats"></div>
+        </section>
+
+        <p class="hint" style="grid-column: 1/-1">
+          팬이 만든 비공식 도구이며 CAPCOM, TiMi Studio Group과 관련이 없습니다.
+        </p>
+      </main>
+    </div>
+
+    <dialog id="pick" aria-label="캐릭터 선택">
+      <form method="dialog">
+        <div class="hd ph">
+          <div class="tabs" id="tabs">
+            <button type="button" data-t="c">모험가</button><button type="button" data-t="d">동반자</button>
+          </div>
+          <span class="hint" id="cnt" role="status"></span>
+        </div>
+        <div class="flt">
+          <input
+            id="q"
+            type="search"
+            placeholder="이름, 무기, 속성 검색"
+            aria-label="캐릭터 검색"
+            autocomplete="off"
+          /><select id="f-r" aria-label="희귀도"></select
+          ><select id="f-k"></select
+          ><select id="f-e" aria-label="속성"></select>
+        </div>
+        <div id="cards"></div>
+        <div class="pf">
+          <button type="button" class="txt" id="own">목록에 없는 캐릭터 추가</button
+          ><button class="gold" value="ok">완료</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="scan" aria-labelledby="h-scan">
+      <div class="hd ph">
+        <h2 id="h-scan">게임 사진으로 보유량 입력</h2>
+        <button class="txt" id="sx">닫기</button>
+      </div>
+      <div id="sb">
+        <p class="gd">주머니 - 육성란에서 모든 재화가 나온 스크린샷을 첨부해주세요</p>
+        <label class="up" id="drop"
+          ><input type="file" id="sf" class="vh" accept="image/*" multiple /><span id="su">사진 고르기</span
+          ><small
+            >한 화면에 다 안 나오면 스크롤해서 여러 장을 찍어 함께 고르세요. 겹친 부분은 한 번만
+            셉니다.</small
+          ></label
+        >
+        <div id="ex">
+          <h3>예시 사진</h3>
+          <div class="xg">
+            <button type="button" aria-label="첫 번째 예시 사진 크게 보기">
+              <img
+                src="img/ex1.webp"
+                width="1000"
+                height="637"
+                loading="lazy"
+                alt="주머니의 육성 화면 맨 위에서 찍은 예시"
+              /><span>1. 맨 위에서 한 장</span></button
+            ><button type="button" aria-label="두 번째 예시 사진 크게 보기">
+              <img
+                src="img/ex2.webp"
+                width="1000"
+                height="637"
+                loading="lazy"
+                alt="같은 화면을 아래로 내려 찍은 예시"
+              /><span>2. 아래로 내려서 한 장</span>
+            </button>
+          </div>
+        </div>
+        <div id="sm" role="status"></div>
+        <div id="sl"></div>
+      </div>
+      <div class="pf">
+        <span class="hint">사진은 이 기기에서만 읽고 어디에도 보내지 않습니다.</span
+        ><button class="gold" id="sa" disabled>보유량에 적용</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden><span></span><button id="undo">되돌리기</button></div>
+
+    <script src="js/scan-data.js?v=22439805" defer></script>
+    <script src="js/scan.js?v=3388bc65" defer></script>
+    <script src="js/app.js?v=6510e028"></script>
+  </body>
+</html>

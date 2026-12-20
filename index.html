@@ -19,12 +19,18 @@ button{cursor:pointer;padding:0 14px;font-weight:600}button:hover,select:hover,i
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:480px){select[data-lv]{padding:0 2px 0 8px!important;letter-spacing:-.04em}}
 @media(max-width:380px){#zi h3{white-space:nowrap;font-size:15px}#zi h3 b{font-size:14px}}
-#acct .line{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:10px}#ac-u{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between}#ac-u[hidden],#ac-in[hidden]{display:none}.ac-n{min-width:0}.ac-n b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-n small{font-size:12.5px;color:var(--sub)}.ac-b{display:flex}.ac-b .txt{min-height:32px;padding:0 6px;font-size:13px}#ac-del{color:#c9877a}
+
 .foot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.foot .line{min-height:40px;padding:0 18px}
 #ask,#sync{width:min(520px,calc(100vw - 24px));max-width:none;margin:auto;padding:0;border:1px solid #4a4230;border-radius:18px;background:var(--card);color:var(--ink)}#ask::backdrop,#sync::backdrop{background:#000a}#ask .ph,#sync .ph{padding:16px 20px 12px;border-bottom:1px solid var(--line)}#ask .hd{justify-content:space-between}#ask h2,#sync h2{font-size:18px}
 .ab{padding:16px 20px;display:grid;gap:14px}.ab label{display:grid;gap:6px;font-size:14px;color:var(--sub)}.ab small{font-size:12px}.ab select,.ab input,.ab textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.ab input{text-align:left;margin:0}.ab textarea{resize:vertical;min-height:140px}
 #ask .pf,#sync .pf{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:12px 20px 18px;border-top:1px solid var(--line)}#ask .pf .gold,#sync .pf .gold{width:auto;padding:0 22px}#ask-e{margin-right:auto;color:#e5866d}
-@media(max-width:1199px){#acct{display:block;margin:14px 0 0;padding:14px 4px 4px}}
+.logo>div:first-child{min-width:0}#acct{margin-left:auto;position:relative;flex:none;font-size:14px;font-weight:600;letter-spacing:0}#acct [hidden]{display:none}
+#ac-in{display:flex;gap:6px;align-items:center;min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+#ac-u summary{list-style:none;display:flex;gap:6px;align-items:center;min-height:36px;max-width:120px;padding:0 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;background:var(--in)}#ac-u summary::-webkit-details-marker{display:none}#ac-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ac-d{flex:none;width:7px;height:7px;border-radius:50%;background:#8fdc6a}#acct.busy #ac-d{background:var(--gold)}#acct.err #ac-d{background:#e5866d}
+.ac-m{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:180px;display:grid;padding:8px;border:1px solid #4a4230;border-radius:12px;background:var(--card);box-shadow:0 10px 30px #0008}.ac-m small{padding:4px 8px 8px;font-size:12.5px;font-weight:500;color:var(--sub);border-bottom:1px solid var(--line);margin-bottom:4px;white-space:normal}.ac-m .txt{justify-content:flex-start;text-align:left;min-height:38px;padding:0 8px;font-size:14px}#ac-del{color:#e5866d}
+@media(min-width:1200px){#side .logo{font-size:20px;padding-left:4px;padding-right:0}#side .logo small{font-size:12.5px}#ac-in{padding:0 9px;font-size:13px;min-height:34px}#ac-u summary{max-width:88px;min-height:34px;padding:0 8px;font-size:13px}}
+@media(max-width:380px){#side .logo{font-size:25px}}
 </style></head><body data-v="plan">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="up" viewBox="0 0 24 24"><path d="m12 2 7.500 8H15v9H9v-9H4.500Z" fill="currentColor"/><path d="M4 14c0 4 1.500 6 4 7m12-7c0 4-1.500 6-4 7" stroke="currentColor" stroke-width="1.700" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="e-skill" viewBox="0 0 24 24"><path d="M3 3l3 .5L17 15l-2 2L3.500 6Zm18 0-3 .5-4.500 4.700 2 2L20.500 6ZM10.500 11.500 7 15l2 2 3.500-3.500ZM5 14l5 5-1.500 1.500-1.700-1.700L4 21.500 2.500 20l2.700-2.800L3.500 15.500Zm14 0-5 5 1.500 1.500 1.700-1.700 2.800 2.700 1.500-1.500-2.700-2.800 1.700-1.700Z" fill="currentColor"/></symbol>
@@ -73,9 +79,9 @@ main{padding:24px clamp(20px,2.500vw,36px) 40px;gap:20px;max-width:1360px;width:
 #hero{grid-column:1/-1}
 :is([data-v=plan],[data-v=mats]) :is(#plan,#need){display:block}}
 </style>
-<div id="app"><aside id="side"><div class="logo"><div>육성 재료 계산기<small>몬스터헌터 아웃랜더스</small></div></div>
+<div id="app"><aside id="side"><div class="logo"><div>육성 재료 계산기<small>몬스터헌터 아웃랜더스</small></div><div id="acct"><button class="line" id="ac-in" hidden title="로그인하면 PC와 휴대폰에서 같은 기록을 볼 수 있습니다"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>로그인</button><details id="ac-u" hidden><summary><span id="ac-n"></span><i id="ac-d" aria-hidden="true"></i></summary><div class="ac-m"><small id="ac-s"></small><button class="txt" id="ac-out">로그아웃</button><button class="txt" id="ac-del">기록 삭제</button></div></details></div></div>
 <h3>육성 목록</h3><div id="list"></div><p class="hint" id="tip" hidden>꾹 누른 채 드래그하면 순서가 바뀝니다.</p><div class="adds"><button class="line" id="open">캐릭터 선택</button></div>
-<nav id="nav" aria-label="화면"><a href="#plan"><svg><use href="#n-plan"/></svg>육성 계획</a><a href="#mats"><svg><use href="#n-mats"/></svg>재료</a></nav><div id="acct" class="save"><p class="hint" id="ac-t">입력한 내용은 이 브라우저에만 저장됩니다.</p><button class="line" id="ac-in" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>구글로 로그인</button><div id="ac-u" hidden><div class="ac-n"><b id="ac-n"></b><small id="ac-s"></small></div><div class="ac-b"><button class="txt" id="ac-out">로그아웃</button><button class="txt" id="ac-del">기록 삭제</button></div></div></div></aside>
+<nav id="nav" aria-label="화면"><a href="#plan"><svg><use href="#n-plan"/></svg>육성 계획</a><a href="#mats"><svg><use href="#n-mats"/></svg>재료</a></nav><p class="hint save" id="ac-t">입력한 내용은 이 브라우저에만 저장됩니다.</p></aside>
 <main>
 
 <style>
@@ -491,7 +497,7 @@ const C={apiKey:"AIzaSyAYBfqveU8z0PPfRkhD-90mAXOhmhwU9Uw",authDomain:"potatomogy
 const V='https://www.gstatic.com/firebasejs/13.5.1/',$=q=>document.querySelector(q),A=window.APP,LK='mho-sync';
 let F;
 try{const[a,u,d]=await Promise.all(['app','auth','firestore'].map(n=>import(V+`firebase-${n}.js`)));const app=a.initializeApp(C);F={u,d,auth:u.getAuth(app),db:d.getFirestore(app),gp:new u.GoogleAuthProvider()}}catch(e){console.warn('Firebase를 불러오지 못했습니다',e)}
-const st=t=>$('#ac-s').textContent=t,msg=e=>e?.code=='unavailable'||!navigator.onLine?'인터넷 연결을 확인해 주세요':'잠시 후 다시 시도해 주세요';
+const st=t=>{$('#ac-s').textContent=t;$('#acct').classList.toggle('busy',/중…$/.test(t));$('#acct').classList.toggle('err',/못/.test(t))},msg=e=>e?.code=='unavailable'||!navigator.onLine?'인터넷 연결을 확인해 주세요':'잠시 후 다시 시도해 주세요';
 // 문의
 const ask=$('#ask');
 $('#ask-o').onclick=()=>{$('#ask-e').textContent='';ask.showModal();$('#ask-t').focus()};$('#ask-x').onclick=()=>ask.close();$('#ask-t').oninput=()=>$('#ask-e').textContent='';
@@ -504,11 +510,11 @@ $('#ask-s').onclick=async()=>{const b=$('#ask-s'),t=$('#ask-t').value.trim(),e=$
  catch(x){e.textContent='보내지 못했습니다. '+msg(x)}finally{b.disabled=false}};
 if(F){
  const{u,d,auth,db,gp}=F;let ref,sent,tm,off;
- $('#ac-in').hidden=false;$('#ac-t').textContent='로그인하면 PC와 휴대폰에서 같은 기록을 볼 수 있습니다.';
+ $('#ac-in').hidden=false;$('#ac-t').textContent='로그인하면 PC와 휴대폰에서 같은 기록을 볼 수 있습니다.';document.addEventListener('click',e=>{if(!e.target.closest('#ac-u'))$('#ac-u').open=false});
  const push=async()=>{tm=null;const j=A.get();if(j===sent){st('저장됨');return}try{sent=j;await d.setDoc(ref,{s:j,t:d.serverTimestamp()});if(!tm)st('저장됨')}catch(x){sent=null;st('저장하지 못함. '+msg(x))}};
  const pick=()=>new Promise(res=>{const g=$('#sync');$('#sy-c').onclick=()=>{g.close();res('c')};$('#sy-l').onclick=()=>{g.close();res('l')};g.oncancel=e=>e.preventDefault();g.showModal()});
  $('#ac-in').onclick=()=>u.signInWithPopup(auth,gp).catch(e=>{if(['auth/popup-blocked','auth/operation-not-supported-in-environment'].includes(e.code))u.signInWithRedirect(auth,gp);else if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))A.toast('로그인하지 못했습니다. '+msg(e))});
- $('#ac-out').onclick=()=>u.signOut(auth).then(()=>A.toast('로그아웃했습니다. 기록은 이 브라우저에 남아 있습니다'));
+ $('#ac-out').onclick=()=>{$('#ac-u').open=false;return u.signOut(auth).then(()=>A.toast('로그아웃했습니다. 기록은 이 브라우저에 남아 있습니다'))};
  $('#ac-del').onclick=async()=>{const me=auth.currentUser;if(!me||!confirm('계정에 저장된 기록과 로그인 정보를 지울까요?\n이 브라우저에 있는 기록은 그대로 남습니다.'))return;
   try{off?.();off=null;A.sync=null;await d.deleteDoc(ref);try{await u.deleteUser(me)}catch(e){if(e.code!='auth/requires-recent-login')throw e;await u.reauthenticateWithPopup(me,gp);await u.deleteUser(me)}localStorage.removeItem(LK);A.toast('계정 기록을 삭제했습니다')}catch(e){A.toast('삭제하지 못했습니다. '+msg(e))}};
  u.onAuthStateChanged(auth,async me=>{off?.();off=null;A.sync=null;clearTimeout(tm);tm=null;sent=null;
